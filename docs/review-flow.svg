@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" font-family="Segoe UI, system-ui, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="34" font-size="20" font-weight="bold" fill="#1d2433" text-anchor="start">Data flow of one review: optimistic update, rollback and cross-feature notification</text>
+<rect x="10" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="90" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">ReviewPanel</text>
+<text x="90" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">(presenter)</text>
+<line x1="90" y1="106" x2="90" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="184" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="264" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">TestsetPage</text>
+<text x="264" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">(container)</text>
+<line x1="264" y1="106" x2="264" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="358" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="438" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">Redux store</text>
+<text x="438" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">testsetSlice</text>
+<line x1="438" y1="106" x2="438" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="532" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="612" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">services.testset</text>
+<text x="612" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">+ api client</text>
+<line x1="612" y1="106" x2="612" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="706" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="786" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">MSW handler</text>
+<text x="786" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">PATCH /api/testset/:id</text>
+<line x1="786" y1="106" x2="786" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="880" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="960" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">listeners.js</text>
+<text x="960" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">(app)</text>
+<line x1="960" y1="106" x2="960" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="1054" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="1134" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">notificationsSlice</text>
+<line x1="1134" y1="106" x2="1134" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<rect x="1228" y="56" width="160" height="50" rx="6" fill="#eef2f8" stroke="#24508f"/>
+<text x="1308" y="77" font-size="13" font-weight="bold" fill="#1d2433" text-anchor="middle">Layout badge,</text>
+<text x="1308" y="94" font-size="13" font-weight="normal" fill="#1d2433" text-anchor="middle">NotificationBell</text>
+<line x1="1308" y1="106" x2="1308" y2="680" stroke="#c5cfdd" stroke-dasharray="5 5"/>
+<line x1="90" y1="150" x2="258" y2="150" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="177.0" y="142" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">onReview('ok')</text>
+<text x="18" y="155" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">1</text>
+<line x1="264" y1="202" x2="432" y2="202" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="351.0" y="194" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">dispatch(reviewQuestion({ id, status }))</text>
+<text x="18" y="207" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">2</text>
+<path d="M438 244 h40 v20 h-36" fill="none" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="486" y="259" font-size="13" font-weight="normal" fill="#24508f" text-anchor="start">pending: optimistic status, saving[id], backup[id]</text>
+<text x="18" y="259" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">3</text>
+<line x1="438" y1="306" x2="606" y2="306" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="525.0" y="298" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">thunk calls extra.testset.review(id, body)</text>
+<text x="18" y="311" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">4</text>
+<line x1="612" y1="358" x2="780" y2="358" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="699.0" y="350" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">fetch PATCH with Bearer token</text>
+<text x="18" y="363" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">5</text>
+<line x1="786" y1="410" x2="618" y2="410" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+<text x="699.0" y="402" font-size="13" font-weight="normal" fill="#c0392b" text-anchor="middle">200 updated question  |  500 / 422 error</text>
+<text x="18" y="415" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">6</text>
+<line x1="612" y1="462" x2="444" y2="462" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+<text x="525.0" y="454" font-size="13" font-weight="normal" fill="#c0392b" text-anchor="middle">fulfilled: server copy  |  rejected: restore backup</text>
+<text x="18" y="467" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">7</text>
+<line x1="438" y1="514" x2="954" y2="514" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="699.0" y="506" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">listener middleware sees the action</text>
+<text x="18" y="519" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">8</text>
+<line x1="960" y1="566" x2="1128" y2="566" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="1047.0" y="558" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">dispatch(notify('Question #10 marked ok'))</text>
+<text x="18" y="571" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">9</text>
+<line x1="438" y1="618" x2="1302" y2="618" stroke="#24508f" stroke-width="2" marker-end="url(#a)"/>
+<text x="873.0" y="610" font-size="13" font-weight="normal" fill="#24508f" text-anchor="middle">useSelector re-renders: draft count, unread count</text>
+<text x="18" y="623" font-size="13" font-weight="bold" fill="#667085" text-anchor="start">10</text>
+</svg>
