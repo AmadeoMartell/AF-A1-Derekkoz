@@ -1,10 +1,26 @@
 # Derekköz Workbench
 
-Advanced Frontend, Assignment 1: modular frontend architecture.
+Advanced Frontend, Assignment 2: performance profiling and optimization of a data-intensive page (built on top of Assignment 1).
 
 A single-page application for the master's thesis "Search and answer generation over Kazakh scientific and normative texts" (system name Derekköz). The researcher signs in, sees the state of the corpora and experiments, reviews the draft test set (OK / edit / reject), compares retrieval methods on charts, asks questions to the QA system and gets notifications.
 
 The backend is mocked with Mock Service Worker (MSW): the service worker intercepts `fetch('/api/*')` in the browser, so the app runs without a server. The test set contains 60 real draft questions from the thesis data.
+
+## Assignment 2: two versions
+
+| Branch | What it is |
+|---|---|
+| `initial` | Corpus explorer without optimizations: every row of 5000 rendered, inline callbacks, recalculation on every render, all pages and the dataset in the first load |
+| `main` | Optimized: `React.memo`, `useMemo`, `useCallback`, `react-window` list, `React.lazy` + `Suspense` routes, dataset loaded on demand |
+
+The corpus explorer (`/corpus`) shows 5000 real articles of Kazakh legal acts from the thesis corpus (`src/mocks/data/corpus.json`).
+
+```bash
+git switch initial && npm install && npm run build   # initial version
+git switch main && npm install && npm run build      # optimized version
+```
+
+`npm run build` also writes `dist/stats.html`, a treemap of the bundle (rollup-plugin-visualizer).
 
 ## Stack
 
@@ -15,6 +31,8 @@ The backend is mocked with Mock Service Worker (MSW): the service worker interce
 | Global state | Redux Toolkit 2 (slices, createAsyncThunk, listener middleware) |
 | Dependency injection | thunk `extraArgument` + React Context (`ApiProvider` / `useApi`) |
 | Mock API | MSW 3 |
+| Lists | react-window 2 |
+| Bundle analysis | rollup-plugin-visualizer |
 | Tests | Vitest 5 |
 
 ## Run
@@ -48,11 +66,12 @@ src/
     services.js             DI container: one api object per feature
     store.js                configureStore, reset on logout, persistence
     listeners.js            cross-feature reactions (listener middleware)
-    router.jsx              routes and auth guard
+    router.jsx              lazy routes (React.lazy) and auth guard
     Root.jsx, Layout.jsx    theme, sidebar, top bar
-  features/                 independent modules, public API in index.js
+  features/                 independent modules, public API in index.js, pages loaded lazily
     auth/                   login, profile, RequireAuth
     dashboard/              summary cards and review progress
+    corpus/                 corpus explorer: 5000 articles, search, sort, bookmarks
     testset/                test set review (optimistic update + rollback)
     experiments/            metric tables and bar chart
     ask/                    question answering with citations
