@@ -97,3 +97,17 @@ Settings page:
 
 - **Mock API latency** (0 to 3000 ms) to see the loading and refreshing states;
 - **Simulate API errors** to make every request except sign-in return HTTP 500: pages show an error with a Retry button, a review is rolled back and a notification explains why.
+
+## Measurements
+
+`perf/` holds the results used in the report:
+
+- `bench.py` opens the corpus explorer in Chromium (Playwright, CPU slowed down 4x), types, selects, bookmarks, sorts and filters, and records the Event Timing durations of each interaction. Five runs, the median is saved.
+- `bench-initial.json`, `bench-optimized.json`: results for the two builds.
+- `lighthouse-initial.html`, `lighthouse-optimized.html`: Lighthouse reports for `/login` (mobile, DevTools throttling).
+
+```bash
+npm run build && npx vite preview --port 4173
+python perf/bench.py http://localhost:4173 perf/bench-optimized.json 5
+npx lighthouse http://localhost:4173/login --throttling-method=devtools --only-categories=performance
+```
