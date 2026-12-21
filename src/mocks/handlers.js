@@ -1,5 +1,4 @@
 import { delay, http, HttpResponse } from 'msw'
-import corpus from './data/corpus.json'
 import { experiments } from './data/experiments'
 import { db, DEMO, TOKEN } from './db'
 import { answer } from './retrieval'
@@ -65,7 +64,7 @@ export const handlers = [
     return json(question)
   }),
 
-  route('get', '/corpus', () => json(corpus)),
+  route('get', '/corpus', async () => json((await import('./data/corpus.json')).default)),
 
   route('get', '/experiments', () => json(experiments)),
 

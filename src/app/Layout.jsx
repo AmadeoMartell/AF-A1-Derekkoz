@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { NavLink, Outlet } from 'react-router'
 import { logout, selectUser } from '../features/auth'
 import { fetchNotifications, NotificationBell } from '../features/notifications'
 import { fetchTestset, selectReviewCounts } from '../features/testset'
+import { PageLoading } from '../shared/ui/PageLoading'
 
 const LINKS = [
   ['/', 'Dashboard'],
@@ -51,7 +52,9 @@ export function Layout() {
           </button>
         </header>
         <main className="content">
-          <Outlet />
+          <Suspense fallback={<PageLoading />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

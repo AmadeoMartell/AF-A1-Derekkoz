@@ -1,14 +1,20 @@
+import { lazy } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router'
-import { AskPage } from '../features/ask'
-import { LoginPage, ProfilePage, RequireAuth } from '../features/auth'
-import { CorpusPage } from '../features/corpus'
-import { DashboardPage } from '../features/dashboard'
-import { ExperimentsPage } from '../features/experiments'
-import { NotificationsPage } from '../features/notifications'
-import { SettingsPage } from '../features/settings'
-import { TestsetPage } from '../features/testset'
+import { RequireAuth } from '../features/auth'
 import { Layout } from './Layout'
 import { Root } from './Root'
+
+const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
+
+const LoginPage = page(() => import('../features/auth/LoginPage'), 'LoginPage')
+const ProfilePage = page(() => import('../features/auth/ProfilePage'), 'ProfilePage')
+const DashboardPage = page(() => import('../features/dashboard/DashboardPage'), 'DashboardPage')
+const TestsetPage = page(() => import('../features/testset/TestsetPage'), 'TestsetPage')
+const CorpusPage = page(() => import('../features/corpus/CorpusPage'), 'CorpusPage')
+const ExperimentsPage = page(() => import('../features/experiments/ExperimentsPage'), 'ExperimentsPage')
+const AskPage = page(() => import('../features/ask/AskPage'), 'AskPage')
+const NotificationsPage = page(() => import('../features/notifications/NotificationsPage'), 'NotificationsPage')
+const SettingsPage = page(() => import('../features/settings/SettingsPage'), 'SettingsPage')
 
 export const router = createBrowserRouter([
   {
