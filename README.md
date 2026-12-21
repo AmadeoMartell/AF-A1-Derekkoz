@@ -1,6 +1,6 @@
 # Derekköz Workbench
 
-Advanced Frontend, Assignment 2: performance profiling and optimization of a data-intensive page (built on top of Assignment 1).
+Advanced Frontend, Assignment 2: performance profiling and optimization of a data-intensive page (built on top of Assignment 1, whose code is on `main`).
 
 A single-page application for the master's thesis "Search and answer generation over Kazakh scientific and normative texts" (system name Derekköz). The researcher signs in, sees the state of the corpora and experiments, reviews the draft test set (OK / edit / reject), compares retrieval methods on charts, asks questions to the QA system and gets notifications.
 
@@ -10,14 +10,14 @@ The backend is mocked with Mock Service Worker (MSW): the service worker interce
 
 | Branch | What it is |
 |---|---|
-| `initial` | Corpus explorer without optimizations: every row of 5000 rendered, inline callbacks, recalculation on every render, all pages and the dataset in the first load |
-| `main` | Optimized: `React.memo`, `useMemo`, `useCallback`, `react-window` list, `React.lazy` + `Suspense` routes, dataset loaded on demand |
+| `a2-initial` | Corpus explorer without optimizations: every row of 5000 rendered, inline callbacks, recalculation on every render, all pages and the dataset in the first load |
+| `a2-optimized` | Optimized: `React.memo`, `useMemo`, `useCallback`, `react-window` list, `React.lazy` + `Suspense` routes, dataset loaded on demand |
 
 The corpus explorer (`/corpus`) shows 5000 real articles of Kazakh legal acts from the thesis corpus (`src/mocks/data/corpus.json`).
 
 ```bash
-git switch initial && npm install && npm run build   # initial version
-git switch main && npm install && npm run build      # optimized version
+git switch a2-initial && npm install && npm run build   # initial version
+git switch a2-optimized && npm install && npm run build      # optimized version
 ```
 
 `npm run build` also writes `dist/stats.html`, a treemap of the bundle (rollup-plugin-visualizer).
