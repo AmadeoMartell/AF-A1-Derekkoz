@@ -1,4 +1,6 @@
-export function CorpusFilters({ filter, acts, onChange }) {
+import { memo } from 'react'
+
+export const CorpusFilters = memo(function CorpusFilters({ filter, acts, onChange }) {
   return (
     <div className="filters">
       <input
@@ -26,4 +28,4 @@ export function CorpusFilters({ filter, acts, onChange }) {
       </label>
     </div>
   )
-}
+})

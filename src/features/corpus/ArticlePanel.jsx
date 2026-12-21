@@ -1,4 +1,6 @@
-export function ArticlePanel({ article, bookmarked, onBookmark }) {
+import { memo } from 'react'
+
+export const ArticlePanel = memo(function ArticlePanel({ article, bookmarked, onBookmark }) {
   if (!article) return <aside className="panel review-panel muted">Select an article to see it.</aside>
   return (
     <aside className="panel review-panel">
@@ -26,4 +28,4 @@ export function ArticlePanel({ article, bookmarked, onBookmark }) {
       </dl>
     </aside>
   )
-}
+})

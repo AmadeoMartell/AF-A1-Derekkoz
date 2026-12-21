@@ -1,4 +1,6 @@
-export function CorpusStats({ stats }) {
+import { memo } from 'react'
+
+export const CorpusStats = memo(function CorpusStats({ stats }) {
   return (
     <div className="panel corpus-stats">
       <div className="stat">
@@ -33,4 +35,4 @@ export function CorpusStats({ stats }) {
       </div>
     </div>
   )
-}
+})

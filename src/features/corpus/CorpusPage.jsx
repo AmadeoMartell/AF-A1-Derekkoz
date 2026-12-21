@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { AsyncView } from '../../shared/ui/AsyncView'
 import { ArticlePanel } from './ArticlePanel'
@@ -16,23 +16,30 @@ export function CorpusPage() {
     dispatch(fetchCorpus())
   }, [dispatch])
 
-  const rows = sortArticles(filterArticles(items, filter, bookmarks), sort)
-  const stats = computeStats(rows)
-  const acts = listActs(items)
-  const selected = items.find((a) => a.id === selectedId)
+  const filtered = useMemo(() => filterArticles(items, filter, bookmarks), [items, filter, bookmarks])
+  const rows = useMemo(() => sortArticles(filtered, sort), [filtered, sort])
+  const stats = useMemo(() => computeStats(filtered), [filtered])
+  const acts = useMemo(() => listActs(items), [items])
+  const selected = useMemo(() => items.find((a) => a.id === selectedId), [items, selectedId])
+
+  const reload = useCallback(() => dispatch(fetchCorpus({ force: true })), [dispatch])
+  const onFilter = useCallback((patch) => dispatch(setFilter(patch)), [dispatch])
+  const onSelect = useCallback((id) => dispatch(selectArticle(id)), [dispatch])
+  const onBookmark = useCallback((id) => dispatch(toggleBookmark(id)), [dispatch])
+  const onSort = useCallback((key) => dispatch(setSort(key)), [dispatch])
 
   return (
     <section>
       <div className="panel-head">
         <h2>Corpus explorer</h2>
-        <button className="secondary" onClick={() => dispatch(fetchCorpus({ force: true }))} disabled={status === 'loading'}>
+        <button className="secondary" onClick={reload} disabled={status === 'loading'}>
           Reload
         </button>
       </div>
       <p className="muted">Articles of Kazakh legal acts used for retrieval. Search, filter, sort and bookmark them.</p>
-      <AsyncView status={status} error={error} onRetry={() => dispatch(fetchCorpus({ force: true }))} hasData={items.length > 0}>
+      <AsyncView status={status} error={error} onRetry={reload} hasData={items.length > 0}>
         <CorpusStats stats={stats} />
-        <CorpusFilters filter={filter} acts={acts} onChange={(patch) => dispatch(setFilter(patch))} />
+        <CorpusFilters filter={filter} acts={acts} onChange={onFilter} />
         <div className="split corpus-split">
           <CorpusTable
             rows={rows}
@@ -40,11 +47,11 @@ export function CorpusPage() {
             sort={sort}
             selectedId={selectedId}
             bookmarks={bookmarks}
-            onSelect={(id) => dispatch(selectArticle(id))}
-            onBookmark={(id) => dispatch(toggleBookmark(id))}
-            onSort={(key) => dispatch(setSort(key))}
+            onSelect={onSelect}
+            onBookmark={onBookmark}
+            onSort={onSort}
           />
-          <ArticlePanel article={selected} bookmarked={!!bookmarks[selectedId]} onBookmark={(id) => dispatch(toggleBookmark(id))} />
+          <ArticlePanel article={selected} bookmarked={!!bookmarks[selectedId]} onBookmark={onBookmark} />
         </div>
       </AsyncView>
     </section>

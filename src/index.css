@@ -652,3 +652,52 @@ mark {
   background: #ffe08a;
   color: inherit;
 }
+
+.corpus-grid {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.corpus-list {
+  flex: 1;
+}
+
+.corpus-row {
+  display: grid;
+  grid-template-columns: 52px 30% minmax(0, 1fr) 64px 44px;
+  align-items: center;
+  height: 41px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.corpus-row > * {
+  padding: 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.corpus-row > .star {
+  padding: 0 4px;
+}
+
+.corpus-row:hover, .corpus-row.selected {
+  background: var(--accent-soft);
+}
+
+.corpus-head {
+  cursor: default;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.corpus-head:hover {
+  background: none;
+}
+
+.empty {
+  padding: 8px 12px;
+}
