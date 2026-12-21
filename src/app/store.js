@@ -1,5 +1,6 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { authReducer, logout } from '../features/auth'
+import { corpusReducer } from '../features/corpus'
 import { dashboardReducer } from '../features/dashboard'
 import { experimentsReducer } from '../features/experiments'
 import { notificationsReducer } from '../features/notifications'
@@ -13,6 +14,7 @@ const appReducer = combineReducers({
   settings: settingsReducer,
   dashboard: dashboardReducer,
   testset: testsetReducer,
+  corpus: corpusReducer,
   experiments: experimentsReducer,
   notifications: notificationsReducer,
 })

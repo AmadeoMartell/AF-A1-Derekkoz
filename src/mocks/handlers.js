@@ -1,4 +1,5 @@
 import { delay, http, HttpResponse } from 'msw'
+import corpus from './data/corpus.json'
 import { experiments } from './data/experiments'
 import { db, DEMO, TOKEN } from './db'
 import { answer } from './retrieval'
@@ -63,6 +64,8 @@ export const handlers = [
     Object.assign(question, { status, editedQuestion: status === 'edit' ? editedQuestion.trim() : '' })
     return json(question)
   }),
+
+  route('get', '/corpus', () => json(corpus)),
 
   route('get', '/experiments', () => json(experiments)),
 

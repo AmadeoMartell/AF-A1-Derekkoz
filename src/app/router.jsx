@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { AskPage } from '../features/ask'
 import { LoginPage, ProfilePage, RequireAuth } from '../features/auth'
+import { CorpusPage } from '../features/corpus'
 import { DashboardPage } from '../features/dashboard'
 import { ExperimentsPage } from '../features/experiments'
 import { NotificationsPage } from '../features/notifications'
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
             children: [
               { index: true, Component: DashboardPage },
               { path: 'testset', Component: TestsetPage },
+              { path: 'corpus', Component: CorpusPage },
               { path: 'experiments', Component: ExperimentsPage },
               { path: 'ask', Component: AskPage },
               { path: 'notifications', Component: NotificationsPage },

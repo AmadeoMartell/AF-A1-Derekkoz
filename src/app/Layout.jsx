@@ -8,6 +8,7 @@ import { fetchTestset, selectReviewCounts } from '../features/testset'
 const LINKS = [
   ['/', 'Dashboard'],
   ['/testset', 'Test set review'],
+  ['/corpus', 'Corpus explorer'],
   ['/experiments', 'Experiments'],
   ['/ask', 'Ask Derekköz'],
   ['/notifications', 'Notifications'],
