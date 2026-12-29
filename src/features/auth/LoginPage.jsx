@@ -1,22 +1,36 @@
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Navigate, useLocation } from 'react-router'
 import { useAsync } from '../../shared/hooks/useAsync'
 import { login, selectToken } from './authSlice'
 import { LoginForm } from './LoginForm'
 
-const DEMO = { email: 'researcher@derekkoz.kz', password: 'derekkoz' }
+const ACCOUNTS = [
+  { label: 'Administrator', email: 'admin@derekkoz.kz', password: 'derekkoz' },
+  { label: 'Manager', email: 'manager@derekkoz.kz', password: 'derekkoz' },
+  { label: 'Regular User', email: 'user@derekkoz.kz', password: 'derekkoz' },
+]
 
 export function LoginPage() {
   const token = useSelector(selectToken)
   const dispatch = useDispatch()
-  const location = useLocation()
+  const from = useLocation().state?.from
+  const [account, setAccount] = useState(ACCOUNTS[0])
   const signIn = useAsync((credentials) => dispatch(login(credentials)).unwrap())
 
-  if (token) return <Navigate to={location.state?.from ?? '/'} replace />
+  if (token) return <Navigate to={from ?? '/'} replace />
 
   return (
     <div className="login-page">
-      <LoginForm demo={DEMO} loading={signIn.status === 'loading'} error={signIn.error} onSubmit={signIn.run} />
+      <LoginForm
+        accounts={ACCOUNTS}
+        account={account}
+        from={from}
+        loading={signIn.status === 'loading'}
+        error={signIn.error}
+        onPick={setAccount}
+        onSubmit={signIn.run}
+      />
     </div>
   )
 }
