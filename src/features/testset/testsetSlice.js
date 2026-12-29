@@ -15,19 +15,10 @@ const testsetSlice = createSlice({
     items: [],
     status: 'idle',
     error: null,
-    filter: { corpus: 'all', status: 'all', query: '' },
-    selectedId: null,
     saving: {},
     backup: {},
   },
-  reducers: {
-    setFilter(s, a) {
-      Object.assign(s.filter, a.payload)
-    },
-    selectQuestion(s, a) {
-      s.selectedId = a.payload
-    },
-  },
+  reducers: {},
   extraReducers: (builder) =>
     addAsyncCases(builder, fetchTestset, (s, items) => {
       s.items = items
@@ -53,26 +44,19 @@ const testsetSlice = createSlice({
       }),
 })
 
-export const { setFilter, selectQuestion } = testsetSlice.actions
-
 const selectItems = (s) => s.testset.items
 export const selectTestset = (s) => s.testset
-export const selectFilter = (s) => s.testset.filter
+export const selectQuestion = (id) => (s) => s.testset.items.find((q) => q.id === Number(id))
 
-export const selectVisibleQuestions = createSelector([selectItems, selectFilter], (items, f) => {
-  const query = f.query.trim().toLowerCase()
+export function filterQuestions(items, { corpus, status, q }) {
+  const text = q.trim().toLowerCase()
   return items.filter(
-    (q) =>
-      (f.corpus === 'all' || q.corpus === f.corpus) &&
-      (f.status === 'all' || q.status === f.status) &&
-      (!query || `${q.question} ${q.sourceTitle}`.toLowerCase().includes(query)),
+    (item) =>
+      (!corpus || item.corpus === corpus) &&
+      (!status || item.status === status) &&
+      (!text || `${item.question} ${item.sourceTitle}`.toLowerCase().includes(text)),
   )
-})
-
-export const selectSelectedQuestion = createSelector(
-  [selectItems, (s) => s.testset.selectedId],
-  (items, id) => items.find((q) => q.id === id) ?? null,
-)
+}
 
 export const selectReviewCounts = createSelector([selectItems], (items) =>
   items.reduce((counts, q) => ({ ...counts, [q.status]: (counts[q.status] ?? 0) + 1 }), {}),

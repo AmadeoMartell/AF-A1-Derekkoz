@@ -1,3 +1,4 @@
+import { adminApi } from '../features/admin'
 import { askApi } from '../features/ask'
 import { authApi } from '../features/auth'
 import { corpusApi } from '../features/corpus'
@@ -14,4 +15,5 @@ export const createServices = (client) => ({
   experiments: experimentsApi(client),
   notifications: notificationsApi(client),
   ask: askApi(client),
+  admin: adminApi(client),
 })

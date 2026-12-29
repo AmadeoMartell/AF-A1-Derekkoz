@@ -1,6 +1,7 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
+import { adminReducer } from '../features/admin'
 import { authReducer, logout } from '../features/auth'
-import { corpusReducer } from '../features/corpus'
+import { articleReducer, corpusReducer } from '../features/corpus'
 import { dashboardReducer } from '../features/dashboard'
 import { experimentsReducer } from '../features/experiments'
 import { notificationsReducer } from '../features/notifications'
@@ -8,6 +9,7 @@ import { settingsReducer } from '../features/settings'
 import { testsetReducer } from '../features/testset'
 import { readJson, writeJson } from '../shared/storage'
 import { listener } from './listeners'
+import { sessionGuard } from './sessionGuard'
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -15,22 +17,37 @@ const appReducer = combineReducers({
   dashboard: dashboardReducer,
   testset: testsetReducer,
   corpus: corpusReducer,
+  article: articleReducer,
   experiments: experimentsReducer,
   notifications: notificationsReducer,
+  admin: adminReducer,
 })
 
 const rootReducer = (state, action) =>
   appReducer(logout.match(action) ? { auth: state.auth, settings: state.settings } : state, action)
 
-const PERSISTED = ['auth', 'settings']
+const PERSISTED = {
+  auth: ({ token }) => ({ token }),
+  settings: (settings) => settings,
+}
+
+function loadState() {
+  const state = {}
+  for (const [key, pick] of Object.entries(PERSISTED)) {
+    const saved = readJson(key)
+    if (saved) state[key] = pick(saved)
+  }
+  return state
+}
 
 export function createStore(services) {
-  const preloadedState = Object.fromEntries(PERSISTED.map((key) => [key, readJson(key)]).filter(([, value]) => value))
   const store = configureStore({
     reducer: rootReducer,
-    preloadedState,
-    middleware: (getDefault) => getDefault({ thunk: { extraArgument: services } }).prepend(listener.middleware),
+    preloadedState: loadState(),
+    middleware: (getDefault) => getDefault({ thunk: { extraArgument: services } }).prepend(sessionGuard, listener.middleware),
   })
-  store.subscribe(() => PERSISTED.forEach((key) => writeJson(key, store.getState()[key])))
+  store.subscribe(() => {
+    for (const [key, pick] of Object.entries(PERSISTED)) writeJson(key, pick(store.getState()[key]))
+  })
   return store
 }

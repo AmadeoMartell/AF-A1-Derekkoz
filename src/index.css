@@ -665,7 +665,7 @@ mark {
 
 .corpus-row {
   display: grid;
-  grid-template-columns: 52px 30% minmax(0, 1fr) 64px 44px;
+  grid-template-columns: 68px 30% minmax(0, 1fr) 64px 44px;
   align-items: center;
   height: 41px;
   box-sizing: border-box;
@@ -700,4 +700,71 @@ mark {
 
 .empty {
   padding: 8px 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+  padding: 6px 12px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.table tbody tr {
+  position: relative;
+}
+
+.row-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.corpus-row > .star {
+  position: relative;
+  z-index: 1;
+}
+
+.role {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--draft);
+  color: #fff;
+  font-size: 12px;
+}
+
+.role-admin { background: var(--reject); }
+.role-manager { background: var(--edit); }
+
+.roles tbody tr {
+  cursor: default;
+}
+
+.message-page {
+  max-width: 640px;
+}
+
+.question-links {
+  padding-left: 18px;
+}
+
+.question-links li {
+  margin-bottom: 8px;
 }

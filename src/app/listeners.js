@@ -1,4 +1,5 @@
 import { createListenerMiddleware, isRejectedWithValue } from '@reduxjs/toolkit'
+import { setRole } from '../features/admin'
 import { login, logout } from '../features/auth'
 import { notify } from '../features/notifications'
 import { reviewQuestion } from '../features/testset'
@@ -19,6 +20,11 @@ listener.startListening({
 listener.startListening({
   actionCreator: login.fulfilled,
   effect: ({ payload }, api) => api.dispatch(notify({ text: `Signed in as ${payload.user.name}` })),
+})
+
+listener.startListening({
+  actionCreator: setRole.fulfilled,
+  effect: ({ payload }, api) => api.dispatch(notify({ text: `${payload.name} is now ${payload.roleLabel}` })),
 })
 
 listener.startListening({

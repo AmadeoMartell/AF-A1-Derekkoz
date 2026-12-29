@@ -1,6 +1,8 @@
+import { Link, useLocation } from 'react-router'
 import { StatusChip } from '../../shared/ui/ReviewProgress'
 
-export function QuestionTable({ items, selectedId, saving, onSelect }) {
+export function QuestionTable({ items, selectedId, saving }) {
+  const { search } = useLocation()
   return (
     <div className="panel table-wrap">
       <table className="table">
@@ -14,13 +16,17 @@ export function QuestionTable({ items, selectedId, saving, onSelect }) {
         </thead>
         <tbody>
           {items.map((q) => (
-            <tr key={q.id} className={q.id === selectedId ? 'selected' : undefined} onClick={() => onSelect(q.id)}>
+            <tr key={q.id} className={q.id === selectedId ? 'selected' : undefined}>
               <td>{q.id}</td>
               <td>
                 {q.corpus}
                 {q.type === 'unanswerable' && <small className="muted"> no answer</small>}
               </td>
-              <td className="question-cell">{q.editedQuestion || q.question}</td>
+              <td className="question-cell">
+                <Link className="row-link" to={{ pathname: `/testset/${q.id}`, search }}>
+                  {q.editedQuestion || q.question}
+                </Link>
+              </td>
               <td>{saving[q.id] ? <span className="muted">saving…</span> : <StatusChip status={q.status} />}</td>
             </tr>
           ))}
