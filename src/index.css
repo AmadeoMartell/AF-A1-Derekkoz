@@ -665,7 +665,7 @@ mark {
 
 .corpus-row {
   display: grid;
-  grid-template-columns: 68px 30% minmax(0, 1fr) 64px 44px;
+  grid-template-columns: 68px 30% minmax(0, 1fr) 80px 44px;
   align-items: center;
   height: 41px;
   box-sizing: border-box;
