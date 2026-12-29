@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 560" width="1500" height="560" font-family="Segoe UI, system-ui, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="38" font-size="22" font-weight="bold" fill="#1d2433" text-anchor="start">One search in the corpus</text>
+<text x="1470" y="38" font-size="14" font-weight="normal" fill="#667085" text-anchor="end">URL → Redux → API</text>
+<rect x="30" y="90" width="200" height="84" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="130.0" y="128.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">SearchInput</text>
+<text x="130.0" y="146.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">keeps the letters</text>
+<rect x="290" y="90" width="200" height="84" rx="8" fill="#fdf4e3" stroke="#b7791f" stroke-width="1.5"/>
+<text x="390.0" y="119.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Debounce</text>
+<text x="390.0" y="137.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">300 ms after</text>
+<text x="390.0" y="155.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">the last letter</text>
+<rect x="550" y="90" width="200" height="84" rx="8" fill="#eaf5ee" stroke="#2e7d4f" stroke-width="1.5"/>
+<text x="650.0" y="119.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">URL</text>
+<text x="650.0" y="137.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">?q=жер</text>
+<text x="650.0" y="155.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">source of the filters</text>
+<rect x="810" y="90" width="200" height="84" rx="8" fill="#eef2f8" stroke="#24508f" stroke-width="1.5"/>
+<text x="910.0" y="119.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">useEffect</text>
+<text x="910.0" y="137.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">abort() the old,</text>
+<text x="910.0" y="155.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">dispatch the new</text>
+<rect x="1070" y="90" width="180" height="84" rx="8" fill="#eef2f8" stroke="#24508f" stroke-width="1.5"/>
+<text x="1160.0" y="128.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">searchCorpus</text>
+<text x="1160.0" y="146.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">createAsyncThunk</text>
+<rect x="1310" y="90" width="160" height="84" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="1390.0" y="128.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">API</text>
+<text x="1390.0" y="146.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">GET /corpus?q=жер</text>
+<polyline points="230,132 290,132" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="490,132 550,132" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="750,132 810,132" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1010,132 1070,132" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1250,132 1310,132" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="30" y="232" font-size="17" font-weight="bold" fill="#1d2433" text-anchor="start">What protects from extra requests and races</text>
+<rect x="30" y="254" width="420" height="42" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="240.0" y="280.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Many letters</text>
+<polyline points="450,275 520,275" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="254" width="520" height="42" rx="8" fill="#fdf4e3" stroke="#b7791f" stroke-width="1.5"/>
+<text x="780.0" y="280.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">debounce: one request after typing stops</text>
+<rect x="30" y="310" width="420" height="42" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="240.0" y="336.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Same query again</text>
+<polyline points="450,331 520,331" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="310" width="520" height="42" rx="8" fill="#eef2f8" stroke="#24508f" stroke-width="1.5"/>
+<text x="780.0" y="336.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">condition: already loaded, request is not sent</text>
+<rect x="30" y="366" width="420" height="42" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="240.0" y="392.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">New query, old one is still running</text>
+<polyline points="450,387 520,387" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="366" width="520" height="42" rx="8" fill="#eef2f8" stroke="#24508f" stroke-width="1.5"/>
+<text x="780.0" y="392.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">abort(): the old HTTP request is cancelled</text>
+<rect x="30" y="422" width="420" height="42" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="240.0" y="448.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Old response still arrives</text>
+<polyline points="450,443 520,443" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="422" width="520" height="42" rx="8" fill="#fbecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="780.0" y="448.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">requestId is not the last one: reducer ignores it</text>
+<rect x="30" y="478" width="420" height="42" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="240.0" y="504.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">User signs out while it is loading</text>
+<polyline points="450,499 520,499" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="520" y="478" width="520" height="42" rx="8" fill="#fbecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="780.0" y="504.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">state is reset, the late response is ignored</text>
+<rect x="1100" y="254" width="370" height="60" rx="8" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="1285.0" y="280.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">pending</text>
+<text x="1285.0" y="298.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">status = loading, old rows stay</text>
+<rect x="1100" y="338" width="370" height="60" rx="8" fill="#eaf5ee" stroke="#2e7d4f" stroke-width="1.5"/>
+<text x="1285.0" y="364.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">fulfilled</text>
+<text x="1285.0" y="382.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">status = succeeded, new rows</text>
+<rect x="1100" y="422" width="370" height="60" rx="8" fill="#fbecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="1285.0" y="448.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">rejected</text>
+<text x="1285.0" y="466.0" font-size="12.5" font-weight="normal" fill="#475467" text-anchor="middle">status = failed, message and Retry</text>
+</svg>
