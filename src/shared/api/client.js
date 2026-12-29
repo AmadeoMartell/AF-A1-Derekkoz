@@ -6,9 +6,10 @@ export class ApiError extends Error {
 }
 
 export function createApiClient({ baseUrl = '/api', getHeaders = () => ({}) } = {}) {
-  async function request(method, path, body) {
+  async function request(method, path, body, signal) {
     const response = await fetch(baseUrl + path, {
       method,
+      signal,
       headers: { 'Content-Type': 'application/json', ...getHeaders() },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
@@ -18,7 +19,7 @@ export function createApiClient({ baseUrl = '/api', getHeaders = () => ({}) } = 
   }
 
   return {
-    get: (path) => request('GET', path),
+    get: (path, signal) => request('GET', path, undefined, signal),
     post: (path, body) => request('POST', path, body),
     patch: (path, body) => request('PATCH', path, body),
   }

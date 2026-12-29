@@ -1,3 +1,4 @@
 export const corpusApi = (client) => ({
-  list: () => client.get('/corpus'),
+  search: (query, signal) => client.get(`/corpus?${query}`, signal),
+  article: (id, signal) => client.get(`/corpus/${encodeURIComponent(id)}`, signal),
 })

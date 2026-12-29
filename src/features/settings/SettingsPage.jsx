@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { selectSettings, updateSettings } from './settingsSlice'
 
 const LATENCIES = [0, 400, 1500, 3000]
+const SEARCH_DELAYS = [0, 300, 600]
 
 export function SettingsPage() {
   const settings = useSelector(selectSettings)
@@ -24,6 +25,16 @@ export function SettingsPage() {
           Mock API latency
           <select value={settings.latency} onChange={(e) => set({ latency: Number(e.target.value) })}>
             {LATENCIES.map((ms) => (
+              <option key={ms} value={ms}>
+                {ms} ms
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Search delay (debounce)
+          <select value={settings.searchDelay} onChange={(e) => set({ searchDelay: Number(e.target.value) })}>
+            {SEARCH_DELAYS.map((ms) => (
               <option key={ms} value={ms}>
                 {ms} ms
               </option>

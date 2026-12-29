@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 
 const settingsSlice = createSlice({
   name: 'settings',
-  initialState: { theme: 'light', latency: 400, simulateErrors: false },
+  initialState: { theme: 'light', latency: 400, searchDelay: 300, simulateErrors: false },
   reducers: {
     updateSettings(s, a) {
       Object.assign(s, a.payload)
